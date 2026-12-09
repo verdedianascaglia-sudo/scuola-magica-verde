@@ -1,18 +1,14 @@
 {
-  "name": "La Scuola Magica di Verde",
-  "short_name": "Scuola Verde",
+  "name": "Scuola Magica Verde",
+  "short_name": "Scuola Magica",
+  "description": "Giochi educativi di italiano, polacco e inglese",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "any",
-  "background_color": "#fff8ef",
-  "theme_color": "#8061b3",
+  "orientation": "portrait",
+  "background_color": "#f3f0ff",
+  "theme_color": "#6758d6",
   "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
+    {"src":"icon.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
   ]
 }
