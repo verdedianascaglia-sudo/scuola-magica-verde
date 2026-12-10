@@ -1,26 +1,48 @@
-SCUOLA MAGICA VERDE · SERIE 4.1
+SCUOLA MAGICA VERDE — SERIE 5.0
+IL REGNO DELLE TRE LINGUE
+================================
 
-IMPORTANTE: questo pacchetto è un aggiornamento aggiuntivo della tua 4.0.
-Per conservare il codice originale e i progressi, NON cancellare il vecchio index.html.
+FILE DA CARICARE NELLA CARTELLA PRINCIPALE DEL REPOSITORY
+- index.html
+- app.js
+- sw.js
+- manifest.webmanifest
 
-PRIMA DI CARICARE:
-1. Nel repository GitHub apri il file index.html.
-2. Rinominalo esattamente in index-4.0.html e conferma il salvataggio.
-3. Carica i due file di questo pacchetto nella cartella principale del repository:
-   - index.html
-   - scuola-magica-verde-4.1.js
-4. NON sostituire manifest.webmanifest, sw.js o icon.png della tua versione 4.0.
-5. Attendi la pubblicazione GitHub Pages, poi apri il sito e aggiorna la pagina.
-   Se vedi ancora la vecchia pagina, chiudi la scheda e riapri il sito.
+Non sostituire icon.png: la versione 5.0 riutilizza l'icona già presente.
+Non cancellare index-4.0.html: conservalo come archivio della versione precedente.
+Il file index.html 5.0 è autonomo: non carica index-4.0.html.
 
-La nuova pagina 4.1 mostra la 4.0 originale dentro la quale aggiunge:
-- Gufo Tutor con suggerimenti didattici;
-- due brevi storie illustrate in italiano, polacco e inglese, con lettura audio;
-- gioco delle coppie immagine/parola;
-- esercizio di pronuncia con riconoscimento vocale, se supportato dal browser;
-- riepilogo famiglia dei progressi già salvati;
-- percorso motivazionale a tappe.
+PRIMA DI CARICARE
+1. Esporta un backup dei progressi dalla versione attuale (Angolo della famiglia).
+2. Conserva sul tablet il file JSON esportato.
+3. Verifica che index-4.0.html sia ancora nel repository per poter tornare indietro.
 
-I progressi continuano a usare la stessa memoria locale della 4.0 (scuolaMagicaProgress).
-Non disinstallare la vecchia app e non cancellare i dati del browser.
-Il riconoscimento vocale può richiedere il permesso del microfono e non è disponibile su tutti i dispositivi.
+CARICAMENTO GITHUB
+1. Apri il repository scuola-magica-verde, ramo main, cartella principale.
+2. Add file > Upload files.
+3. Seleziona i quattro file indicati sopra.
+4. Commit changes.
+5. Attendi la pubblicazione GitHub Pages.
+6. Sul tablet chiudi la vecchia app e riapri il sito. Se compare la vecchia versione, chiudi Chrome completamente e riapri; la cache 5.0 ha un nuovo identificativo.
+
+MIGRAZIONE DEI PROGRESSI
+La 5.0 legge e conserva la stessa chiave localStorage "scuolaMagicaProgress" e i campi principali già usati dalle versioni precedenti: stars, done, byLang, streak, lastStudy, attempts, correctCount.
+I progressi rimangono nel browser del dispositivo. Per sicurezza, esporta prima il backup.
+
+NOVITÀ 5.0
+- Interfaccia rinnovata a tema Regno Verde.
+- Percorso di grammatica in tre lingue con sei aree di esercizio.
+- Sfida giornaliera.
+- Parola del giorno con lettura vocale.
+- Biblioteca di storie originali in italiano, polacco e inglese.
+- Gioco di memoria con coppie immagine/parola.
+- Laboratorio di scrittura con suggerimenti su lunghezza, maiuscola e punteggiatura.
+- Lavagna creativa touch.
+- Progressi, stelle, medaglie, statistiche e riepilogo famiglia.
+- Esportazione e importazione backup.
+- Service worker con cache 5.0 e uso offline dopo il primo caricamento.
+
+NOTE
+- La sintesi vocale dipende dalle voci installate sul dispositivo.
+- La 5.0 è una nuova interfaccia autonoma: non cancella i dati locali, ma per prudenza esegui il backup prima di aggiornare.
+- Il riepilogo famiglia è locale e non protetto da password.
