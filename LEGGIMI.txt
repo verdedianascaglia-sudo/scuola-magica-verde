@@ -1,0 +1,26 @@
+SCUOLA MAGICA VERDE · SERIE 4.1
+
+IMPORTANTE: questo pacchetto è un aggiornamento aggiuntivo della tua 4.0.
+Per conservare il codice originale e i progressi, NON cancellare il vecchio index.html.
+
+PRIMA DI CARICARE:
+1. Nel repository GitHub apri il file index.html.
+2. Rinominalo esattamente in index-4.0.html e conferma il salvataggio.
+3. Carica i due file di questo pacchetto nella cartella principale del repository:
+   - index.html
+   - scuola-magica-verde-4.1.js
+4. NON sostituire manifest.webmanifest, sw.js o icon.png della tua versione 4.0.
+5. Attendi la pubblicazione GitHub Pages, poi apri il sito e aggiorna la pagina.
+   Se vedi ancora la vecchia pagina, chiudi la scheda e riapri il sito.
+
+La nuova pagina 4.1 mostra la 4.0 originale dentro la quale aggiunge:
+- Gufo Tutor con suggerimenti didattici;
+- due brevi storie illustrate in italiano, polacco e inglese, con lettura audio;
+- gioco delle coppie immagine/parola;
+- esercizio di pronuncia con riconoscimento vocale, se supportato dal browser;
+- riepilogo famiglia dei progressi già salvati;
+- percorso motivazionale a tappe.
+
+I progressi continuano a usare la stessa memoria locale della 4.0 (scuolaMagicaProgress).
+Non disinstallare la vecchia app e non cancellare i dati del browser.
+Il riconoscimento vocale può richiedere il permesso del microfono e non è disponibile su tutti i dispositivi.
