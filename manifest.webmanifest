@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Scuola Magica Verde · Serie 8.0",
-  "short_name": "Scuola Verde",
-  "description": "Un’avventura educativa in italiano, polacco e inglese.",
+  "name": "Scuola Magica di Verde · Serie 9.0",
+  "short_name": "Scuola Magica di Verde",
+  "description": "Scuola Magica di Verde: un’avventura educativa in italiano, polacco e inglese.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
