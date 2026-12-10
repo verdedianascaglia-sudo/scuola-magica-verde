@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Scuola Magica Verde · Serie 5.0",
+  "name": "Scuola Magica Verde · Serie 7.0",
   "short_name": "Scuola Magica",
-  "description": "Avventure educative in italiano, polacco e inglese.",
+  "description": "Un regno di giochi, storie e avventure in italiano, polacco e inglese.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
