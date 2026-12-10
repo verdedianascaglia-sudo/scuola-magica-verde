@@ -1,5 +1,6 @@
 {
-  "name": "Scuola Magica Verde",
+  "id": "./",
+  "name": "Scuola Magica Verde · Serie 4.2",
   "short_name": "Scuola Magica",
   "description": "Giochi educativi di italiano, polacco e inglese",
   "start_url": "./",
@@ -9,6 +10,11 @@
   "background_color": "#f3f0ff",
   "theme_color": "#6758d6",
   "icons": [
-    {"src":"icon.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }

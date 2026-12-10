@@ -2,28 +2,94 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#6758d6">
-<meta name="description" content="Scuola Magica Verde Serie 4.1: nuove avventure trilingui.">
-<title>Scuola Magica Verde · Serie 4.1</title>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.png" type="image/png">
+<title>Scuola Magica Verde · 4.2</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#f3f0ff,#fff5f8 55%,#f0fffa);font-family:system-ui,Arial,sans-serif;color:#29304b}
-header{text-align:center;padding:14px 12px 12px;color:#fff;background:linear-gradient(120deg,#5548c2,#9b83f1 65%,#f28db8);border-radius:0 0 24px 24px}
-header .owl{font-size:34px}h1{font-size:clamp(23px,5vw,34px);margin:0}header p{margin:4px 0 0;font-size:13px}
-.ribbon{display:inline-block;margin-top:8px;padding:5px 12px;border-radius:20px;background:#fff;color:#5548c2;font-size:12px;font-weight:900}
-main{max-width:980px;margin:auto;padding:12px}.notice{background:#fff;border-radius:15px;padding:12px;margin:10px 0;box-shadow:0 8px 22px #4e43851a;font-size:13px}
-iframe{display:block;width:100%;height:calc(100vh - 155px);min-height:720px;border:0;border-radius:20px;background:transparent}
-footer{text-align:center;font-size:11px;color:#727895;padding:10px}
+html,body{margin:0;min-height:100%;font-family:system-ui,sans-serif;background:#f4f0ff;color:#29304b}
+#boot{max-width:620px;margin:12vh auto;padding:24px;text-align:center;background:white;border-radius:22px;box-shadow:0 10px 30px #4e438522}
+#boot .owl{font-size:52px}#boot h1{color:#5548c2}#boot p{line-height:1.5}
+#boot button{border:0;border-radius:12px;padding:12px 18px;background:#6758d6;color:#fff;font-weight:700}
 </style>
 </head>
 <body>
-<header><div class="owl">🦉✨</div><h1>Scuola Magica Verde</h1><p>Tre lingue, mille avventure!</p><span class="ribbon">SERIE 4.1 · IL MONDO DELL’APPRENDIMENTO</span></header>
-<main>
-<div class="notice">🌈 Benvenuta nella nuova avventura! Le missioni, le stelle e i progressi della Serie 4.0 restano disponibili. Le nuove attività si trovano nella sezione aggiunta alla pagina.</div>
-<iframe id="legacyApp" title="Scuola Magica Verde Serie 4.0" src="./index-4.0.html"></iframe>
-</main>
-<footer>Serie 4.1 · I progressi restano salvati su questo dispositivo.</footer>
-<script src="./scuola-magica-verde-4.1.js"></script>
-</body></html>
+<div id="boot"><div class="owl">🦉</div><h1>Scuola Magica Verde · Serie 4.2</h1><p>Sto aprendo la tua scuola magica…</p><p id="bootmsg">Attendi qualche secondo.</p></div>
+<script>
+(async function(){
+  const msg=document.getElementById('bootmsg');
+  try{
+    const response=await fetch('./index-4.0.html',{cache:'no-store'});
+    if(!response.ok) throw new Error('Il file originale index-4.0.html non è disponibile.');
+    let html=await response.text();
+    const style=`<style>
+      .v42-ribbon{display:inline-block;margin:8px auto 0;padding:6px 12px;border-radius:30px;background:#fff3d4;color:#614b00;font-size:12px;font-weight:900;letter-spacing:.04em}
+      .v42-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+      .v42-panel{background:#f8f6ff;border:2px solid #eeeaff;border-radius:18px;padding:14px;margin:10px 0}
+      .v42-panel h3{margin:0 0 7px}.v42-panel p{line-height:1.45}
+      .v42-action{border:0;border-radius:13px;background:#6758d6;color:white;padding:11px 13px;font-weight:800;margin:4px;min-height:42px}
+      .v42-soft{background:#e8f6ff;color:#246a9d}
+      .v42-chip{display:inline-block;background:#fff3d4;border-radius:30px;padding:5px 9px;font-size:12px;font-weight:800}
+      .v42-story{background:#fff;border-radius:14px;padding:12px;margin:8px 0;border:1px solid #eee}
+      .v42-story .art{font-size:35px;float:left;margin-right:10px}
+      .v42-memory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+      .v42-memory button{border:2px solid #e8e2ff;background:#fff;border-radius:14px;padding:13px 6px;min-height:62px;font-weight:800;color:#403879}
+      .v42-memory button:disabled{opacity:.6;background:#e8faef;border-color:#79c99d}
+      .v42-result{min-height:24px;font-weight:800;margin-top:8px}
+      .v42-micro{font-size:12px;color:#727895}
+      .v42-ribbon-wrap{text-align:center}
+      @media(max-width:440px){.v42-grid{grid-template-columns:1fr}.v42-panel{padding:12px}}
+      @media(prefers-reduced-motion:reduce){.v42-panel *{animation:none!important;transition:none!important}}
+    </style>`;
+    const markup=`<section class="card" id="v42Hub">
+      <div class="v42-ribbon-wrap"><span class="v42-ribbon">✨ SERIE 4.2 · NUOVE AVVENTURE</span></div>
+      <h2 style="margin-top:12px">🌟 Nuove stanze magiche</h2>
+      <p class="muted">Nuovi giochi e strumenti, insieme a tutte le attività e ai progressi già presenti.</p>
+      <div class="v42-grid">
+        <div class="v42-panel"><h3>🦉 Gufo Tutor</h3><p id="v42TutorText" class="muted">Un piccolo suggerimento per imparare con calma.</p><button class="v42-action" id="v42Tutor">Dammi un suggerimento</button></div>
+        <div class="v42-panel"><h3>📚 Storie illustrate</h3><p class="muted">Una breve storia da leggere e ascoltare.</p><button class="v42-action" id="v42Story">Apri una storia</button><div id="v42StoryBox"></div></div>
+        <div class="v42-panel"><h3>🧠 Gioco delle coppie</h3><p class="muted">Abbina le immagini alle parole nella lingua scelta.</p><button class="v42-action" id="v42MemoryStart">Inizia il gioco</button><div id="v42Memory" class="v42-memory"></div><div id="v42MemoryResult" class="v42-result" aria-live="polite"></div></div>
+        <div class="v42-panel"><h3>🎤 Prova a pronunciare</h3><p class="muted">Ascolta una parola e prova a ripeterla. Il browser verifica solo ciò che riconosce.</p><button class="v42-action v42-soft" id="v42Say">🎙️ Avvia riconoscimento</button><div id="v42SayResult" class="v42-result" aria-live="polite"></div><p class="v42-micro">Il microfono si attiva solo dopo aver premuto il pulsante. La funzione dipende dal supporto di Chrome e del dispositivo.</p></div>
+      </div>
+      <div class="v42-panel"><h3>🪜 Il mio percorso</h3><p class="muted" id="v42Path">Ogni stella ti aiuta a fare un passo avanti.</p><div class="v42-chip" id="v42PathLevel">Tappa 1</div></div>
+      <div class="v42-panel"><h3>👨‍👩‍👧 Riepilogo famiglia</h3><p class="muted">Riepilogo locale dei progressi salvati su questo dispositivo.</p><button class="v42-action v42-soft" id="v42Parent">Mostra riepilogo</button><div id="v42ParentBox" class="muted"></div><p class="v42-micro">Questa schermata non è protetta da password: è un riepilogo informativo, non un'area riservata.</p></div>
+    </section>`;
+    const script=`<script>
+    (function(){
+      const v42$=id=>document.getElementById(id);
+      const v42Text={
+        it:{tips:['Leggi la frase lentamente. Cerca prima il verbo: ti dice che cosa succede.','Un nome indica una persona, un animale, un luogo o una cosa.','Rileggi la frase: la maiuscola apre la frase e il punto la conclude.','Se una parola è difficile, dividila in sillabe e prova piano piano.'],
+          stories:[['🐿️','La ghianda curiosa','Una piccola ghianda cadde vicino a un grande albero. Lo scoiattolo la trovò e la mise al sicuro nella terra. Quando arrivò la primavera, spuntò una piantina verde.'],['🐢','La tartaruga paziente','La tartarughina voleva raggiungere il prato fiorito. Camminò con calma, si fermò a guardare le farfalle e arrivò felice alla meta.']]},
+        pl:{tips:['Przeczytaj zdanie powoli. Najpierw znajdź czasownik: mówi, co się dzieje.','Rzeczownik nazywa osobę, zwierzę, miejsce lub rzecz.','Sprawdź zdanie: wielka litera jest na początku, a kropka na końcu.','Podziel trudne słowo na sylaby i spróbuj spokojnie.'],
+          stories:[['🐿️','Ciekawy żołądź','Mały żołądź spadł obok wielkiego drzewa. Wiewiórka znalazła go i schowała w ziemi. Gdy przyszła wiosna, wyrosła zielona roślinka.'],['🐢','Cierpliwy żółwik','Mały żółw chciał dotrzeć na kwiecistą łąkę. Szedł powoli, oglądał motyle i z radością dotarł do celu.']]},
+        en:{tips:['Read the sentence slowly. Find the verb first: it tells what happens.','A noun names a person, animal, place or thing.','Check your sentence: start with a capital letter and finish with a full stop.','Break a tricky word into smaller sounds and try again slowly.'],
+          stories:[['🐿️','The curious acorn','A little acorn fell beside a tall tree. A squirrel found it and tucked it into the soil. When spring arrived, a tiny green plant appeared.'],['🐢','The patient tortoise','A little tortoise wanted to reach the flower meadow. It walked calmly, watched the butterflies and happily reached its goal.']]}
+      };
+      const v42Words={it:[['🐱','gatto'],['🍎','mela'],['🏠','casa'],['☀️','sole']],pl:[['🐱','kot'],['🍎','jabłko'],['🏠','dom'],['☀️','słońce']],en:[['🐱','cat'],['🍎','apple'],['🏠','house'],['☀️','sun']]};
+      let v42StoryIndex=0,v42Pairs=[],v42First=null,v42Locked=false,v42Matched=0;
+      function v42Lang(){return (typeof lang!=='undefined'&&['it','pl','en'].includes(lang))?lang:'it'}
+      function v42Speak(t){if(typeof speak==='function')speak(t);else if('speechSynthesis'in window){const u=new SpeechSynthesisUtterance(t);speechSynthesis.speak(u)}}
+      v42$('v42Tutor').addEventListener('click',()=>{const a=v42Text[v42Lang()].tips;v42$('v42TutorText').textContent=a[Math.floor(Math.random()*a.length)]});
+      v42$('v42Story').addEventListener('click',()=>{const s=v42Text[v42Lang()].stories[v42StoryIndex++%v42Text[v42Lang()].stories.length];v42$('v42StoryBox').innerHTML='';const card=document.createElement('div');card.className='v42-story';const art=document.createElement('span');art.className='art';art.textContent=s[0];const title=document.createElement('strong');title.textContent=s[1];const p=document.createElement('p');p.textContent=s[2];const listen=document.createElement('button');listen.className='v42-action v42-soft';listen.textContent='🔊 Ascolta';listen.addEventListener('click',()=>v42Speak(s[1]+'. '+s[2]));card.append(art,title,p,listen);v42$('v42StoryBox').append(card)});
+      function v42StartMemory(){v42First=null;v42Locked=false;v42Matched=0;v42$('v42MemoryResult').textContent='';const pairs=v42Words[v42Lang()].slice();v42Pairs=[];pairs.forEach((p,i)=>{v42Pairs.push({id:i,label:p[0],kind:'pic'});v42Pairs.push({id:i,label:p[1],kind:'word'})});v42Pairs.sort(()=>Math.random()-.5);const root=v42$('v42Memory');root.innerHTML='';v42Pairs.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.textContent='❔';b.dataset.index=i;b.dataset.pair=p.id;b.dataset.label=p.label;b.dataset.kind=p.kind;b.addEventListener('click',()=>v42Flip(b));root.append(b)})}
+      function v42Flip(b){if(v42Locked||b.disabled||b===v42First)return;b.textContent=b.dataset.label;if(!v42First){v42First=b;return}if(v42First.dataset.pair===b.dataset.pair&&v42First.dataset.kind!==b.dataset.kind){v42First.disabled=true;b.disabled=true;v42Matched++;v42First=null;if(v42Matched===4){v42$('v42MemoryResult').textContent=v42Lang()==='it'?'Bravissima! Hai trovato tutte le coppie!':v42Lang()==='pl'?'Brawo! Wszystkie pary znalezione!':'Great! You found every pair!';}}else{v42Locked=true;const first=v42First;v42First=null;setTimeout(()=>{first.textContent='❔';b.textContent='❔';v42Locked=false},850)}}
+      v42$('v42MemoryStart').addEventListener('click',v42StartMemory);
+      v42$('v42Say').addEventListener('click',()=>{const out=v42$('v42SayResult');const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){out.textContent=v42Lang()==='it'?'Riconoscimento vocale non disponibile qui. Puoi comunque ascoltare le parole.':'Speech recognition is not available in this browser.';return}const target=v42Words[v42Lang()][Math.floor(Math.random()*4)][1];v42Speak(target);const rec=new SR();rec.lang={it:'it-IT',pl:'pl-PL',en:'en-GB'}[v42Lang()];rec.interimResults=false;rec.maxAlternatives=1;out.textContent=v42Lang()==='it'?'Ascolto… ripeti la parola: '+target:'Listening… repeat: '+target;rec.onresult=e=>{const heard=(e.results[0][0].transcript||'').trim().toLocaleLowerCase();const ok=heard===target.toLocaleLowerCase();out.textContent=(ok?'✓ ':'↻ ')+(v42Lang()==='it'?'Il browser ha riconosciuto: ':'Recognised: ')+heard};rec.onerror=()=>{out.textContent=v42Lang()==='it'?'Non sono riuscito a riconoscere la parola. Riprova.':'I could not recognise the word. Try again.'};try{rec.start()}catch(e){out.textContent='Riconoscimento non avviabile in questo momento.'}});
+      v42$('v42Parent').addEventListener('click',()=>{let d={};try{d=JSON.parse(localStorage.getItem('scuolaMagicaProgress')||'{}')}catch(e){}const done=d.done&&typeof d.done==='object'?Object.keys(d.done).filter(k=>d.done[k]).length:0;const by=d.byLang||{};const total=Number(d.stars)||0;const acc=Number(d.attempts)>0?Math.round((Number(d.correctCount)||0)/Number(d.attempts)*100)+'%':'—';const lines=[['⭐ Stelle',total],['📚 Missioni concluse',done],['🇮🇹 Italiano',Number(by.it)||0],['🇵🇱 Polski',Number(by.pl)||0],['🇬🇧 English',Number(by.en)||0],['🎯 Precisione',acc],['🔥 Giorni consecutivi',Number(d.streak)||0]];const box=v42$('v42ParentBox');box.innerHTML='';lines.forEach(x=>{const p=document.createElement('p');p.textContent=x[0]+': '+x[1];box.append(p)})});
+      function v42Path(){let d={};try{d=JSON.parse(localStorage.getItem('scuolaMagicaProgress')||'{}')}catch(e){}const s=Number(d.stars)||0;const step=s>=45?4:s>=25?3:s>=10?2:1;const names={it:['Esploratrice delle parole','Costruttrice di frasi','Amica della grammatica','Maestra delle lingue'],pl:['Odkrywczyni słów','Budowniczka zdań','Przyjaciółka gramatyki','Mistrzyni języków'],en:['Word explorer','Sentence builder','Grammar friend','Language star']};v42$('v42PathLevel').textContent=(v42Lang()==='it'?'Tappa ':v42Lang()==='pl'?'Etap ':'Stage ')+step+' · '+names[v42Lang()][step-1];v42$('v42Path').textContent=(v42Lang()==='it'?'Hai raccolto ':'You have collected ')+s+(v42Lang()==='it'?' stelle. Continua con calma e curiosità!':' stars. Keep learning with curiosity!')}
+      v42Path();document.querySelectorAll('.lang').forEach(b=>b.addEventListener('click',()=>setTimeout(v42Path,0)));
+      const ribbon=document.querySelector('header');if(ribbon){const tag=document.createElement('div');tag.className='v42-ribbon';tag.textContent='SERIE 4.2';ribbon.append(tag)}
+      const footer=document.querySelector('footer');if(footer)footer.textContent+=' · Serie 4.2';
+    })();
+    <\/script>`;
+    if(!html.includes('</body>')) throw new Error('La pagina originale non sembra completa.');
+    html=html.replace('</head>',style+'</head>');
+    html=html.replace('<section class="card activity"',markup+'<section class="card activity"');
+    html=html.replace('</body>',script+'</body>');
+    document.open();document.write(html);document.close();
+  }catch(err){
+    msg.textContent='Non riesco ad aprire il file originale. Controlla che index-4.0.html sia nella cartella principale di GitHub. Dettaglio: '+err.message;
+  }
+})();
+</script>
+</body>
+</html>
