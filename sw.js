@@ -1,4 +1,4 @@
-const CACHE_NAME = 'scuola-magica-verde-v3';
+const CACHE_NAME = 'scuola-magica-verde-v4';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE)));
