@@ -1,37 +1,21 @@
-SCUOLA MAGICA DI VERDE · SERIE 15.0
-AFFIDABILITÀ DEI SALVATAGGI, BACKUP PIÙ SICURI E PROGRESSI ACCESSIBILI
+SCUOLA MAGICA DI VERDE · SERIE 16.0
 
-NOVITÀ DELLA SERIE 15.0
-- Rafforzata la lettura dei dati locali: numeri, statistiche, missioni, errori, diario e storie vengono normalizzati prima di essere usati.
-- Corretta la gestione dei dati importati: backup vecchi restano compatibili; record incompleti o malformati vengono filtrati senza bloccare la schermata.
-- Aggiunti limiti protettivi ai backup importati (dimensione massima 5 MB), alle voci del diario e alle storie, evitando che dati anomali danneggino l'app.
-- Le statistiche vengono ripulite: i contatori non diventano negativi e le risposte corrette non possono superare i tentativi.
-- I backup esportati includono versione applicazione, versione schema e data di esportazione.
-- Migliorata la lettura accessibile dell'avanzamento delle domande, con indicazione testuale del progresso.
-- Corretto il titolo della serie in tutte le schermate: ora mostra 15.0.
-- Aggiornati manifest e cache offline alla 15.0.
+NOVITÀ
+- Settima missione per ogni lingua: preposizioni (italiano, polacco e inglese).
+- Comprensione orale con brevi racconti e tre domande per lingua. La voce usa la sintesi vocale del dispositivo/browser.
+- Ripasso programmato con intervalli progressivi di 1, 3, 7, 14 e 30 giorni.
+- Allenamento su misura e ripasso degli errori danno priorità anche alle domande in scadenza.
+- I vecchi progressi, diario, storie e backup restano compatibili.
 
-CONTENUTI E COMPATIBILITÀ
-- Mantiene tutte le 108 domande: 36 in italiano, 36 in polacco e 36 in inglese.
-- Mantiene la chiave localStorage “scuolaMagicaProgress”.
-- Conserva stelle, missioni, allenamento intelligente, errori, diario e Libro delle Storie.
-- I backup delle versioni precedenti sono compatibili; i campi assenti vengono inizializzati in modo sicuro.
-- Il pacchetto non include icon.png: conserva l'icona già presente nel repository.
+AGGIORNAMENTO SU GITHUB PAGES
+Sostituisci questi cinque file nella cartella principale del repository:
+1. index.html
+2. app.js
+3. sw.js
+4. manifest.webmanifest
+5. locale.js
 
-INSTALLAZIONE GITHUB PAGES
-1. Dall'app attualmente installata, esporta un backup dei progressi.
-2. Estrai questo ZIP.
-3. Nella cartella principale del repository sostituisci: index.html, app.js, locale.js, sw.js, manifest.webmanifest.
-4. Conserva icon.png.
-5. Attendi GitHub Pages; apri il sito in Chrome e ricarica.
-6. Chiudi e riapri la web app.
-7. Controlla che il titolo mostri SERIE 15.0 e verifica i progressi.
+Mantieni il tuo icon.png già presente nel repository. Non cancellare altri file.
+Dopo il caricamento, attendi qualche minuto e riapri la pagina. Se compare ancora la vecchia versione, chiudi la scheda e riapri il sito; in alternativa aggiorna la pagina.
 
-VERIFICHE E LIMITI
-- Sintassi JavaScript verificata con Node.js.
-- Struttura delle 108 domande controllata: identificativi univoci, nessun prompt duplicato per lingua, risposta corretta presente tra le opzioni e nessuna opzione ripetuta nella stessa domanda.
-- Controllati gli ID HTML e i riferimenti letterali JavaScript.
-- Integrità ZIP verificata.
-- Il browser di test automatizzato non ha consentito l'apertura locale dell'app in questo ambiente; perciò non dichiariamo una prova end-to-end completa. La prova finale resta da fare sul tablet.
-- I dati restano nel browser del dispositivo; non sono cifrati né protetti da password.
-- Il controllo della frase resta un controllo di base e non sostituisce una revisione grammaticale.
+I progressi restano nel localStorage dello stesso browser e dispositivo. Per sicurezza, esporta un backup prima di aggiornare.
