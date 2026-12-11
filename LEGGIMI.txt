@@ -1,27 +1,37 @@
-SCUOLA MAGICA DI VERDE · SERIE 13.0
-ALLENAMENTO SU MISURA E PERCORSO VISIVO
+SCUOLA MAGICA DI VERDE · SERIE 15.0
+AFFIDABILITÀ DEI SALVATAGGI, BACKUP PIÙ SICURI E PROGRESSI ACCESSIBILI
 
-NOVITÀ DELLA SERIE 13.0
-- Nuova funzione “Allenamento su misura”: propone cinque domande nella lingua selezionata, dando priorità alle domande sbagliate più spesso. Se non ci sono errori registrati, propone un gruppo casuale di domande.
-- Nuovo percorso visivo delle tre lingue: mostra quante delle sei missioni sono state completate in italiano, polacco e inglese. I progressi vengono calcolati dai dati già presenti e non richiedono una migrazione.
-- Dopo aver risposto, le opzioni vengono disattivate per evitare tocchi ripetuti accidentali; la risposta corretta e la spiegazione restano visibili.
-- La domanda viene annunciata alle tecnologie assistive e il pulsante per tornare alla mappa interrompe l’audio in corso.
-- Allineati titolo della scheda, titolo interno, piè di pagina, manifest e cache alla versione 13.0.
+NOVITÀ DELLA SERIE 15.0
+- Rafforzata la lettura dei dati locali: numeri, statistiche, missioni, errori, diario e storie vengono normalizzati prima di essere usati.
+- Corretta la gestione dei dati importati: backup vecchi restano compatibili; record incompleti o malformati vengono filtrati senza bloccare la schermata.
+- Aggiunti limiti protettivi ai backup importati (dimensione massima 5 MB), alle voci del diario e alle storie, evitando che dati anomali danneggino l'app.
+- Le statistiche vengono ripulite: i contatori non diventano negativi e le risposte corrette non possono superare i tentativi.
+- I backup esportati includono versione applicazione, versione schema e data di esportazione.
+- Migliorata la lettura accessibile dell'avanzamento delle domande, con indicazione testuale del progresso.
+- Corretto il titolo della serie in tutte le schermate: ora mostra 15.0.
+- Aggiornati manifest e cache offline alla 15.0.
 
-COMPATIBILITÀ
-- Mantiene la chiave localStorage “scuolaMagicaProgress” e la struttura dei progressi della 12.0.
-- Non richiede di installare prima le versioni 10, 11 o 12: è un aggiornamento completo dei cinque file principali.
-- Il pacchetto non include icon.png: conserva l’icona già presente nel repository.
+CONTENUTI E COMPATIBILITÀ
+- Mantiene tutte le 108 domande: 36 in italiano, 36 in polacco e 36 in inglese.
+- Mantiene la chiave localStorage “scuolaMagicaProgress”.
+- Conserva stelle, missioni, allenamento intelligente, errori, diario e Libro delle Storie.
+- I backup delle versioni precedenti sono compatibili; i campi assenti vengono inizializzati in modo sicuro.
+- Il pacchetto non include icon.png: conserva l'icona già presente nel repository.
 
 INSTALLAZIONE GITHUB PAGES
-1. Prima di aggiornare, esporta un backup dall’app attualmente installata.
+1. Dall'app attualmente installata, esporta un backup dei progressi.
 2. Estrai questo ZIP.
-3. Nel repository sostituisci: index.html, app.js, locale.js, sw.js, manifest.webmanifest.
-4. Non eliminare icon.png.
-5. Attendi GitHub Pages, poi apri il sito in Chrome e ricarica.
-6. Chiudi e riapri la web app. Se mostra ancora la vecchia versione, attendi qualche minuto e ricarica di nuovo.
+3. Nella cartella principale del repository sostituisci: index.html, app.js, locale.js, sw.js, manifest.webmanifest.
+4. Conserva icon.png.
+5. Attendi GitHub Pages; apri il sito in Chrome e ricarica.
+6. Chiudi e riapri la web app.
+7. Controlla che il titolo mostri SERIE 15.0 e verifica i progressi.
 
 VERIFICHE E LIMITI
-- La selezione adattiva usa il numero di errori salvato localmente per ciascuna domanda. Non è un sistema di intelligenza artificiale né valuta autonomamente il livello linguistico.
-- I progressi e i testi del diario restano nel browser del dispositivo; non sono cifrati né protetti da password. Esporta periodicamente un backup.
-- La prova conclusiva su tablet Android e la revisione indipendente madrelingua restano da eseguire.
+- Sintassi JavaScript verificata con Node.js.
+- Struttura delle 108 domande controllata: identificativi univoci, nessun prompt duplicato per lingua, risposta corretta presente tra le opzioni e nessuna opzione ripetuta nella stessa domanda.
+- Controllati gli ID HTML e i riferimenti letterali JavaScript.
+- Integrità ZIP verificata.
+- Il browser di test automatizzato non ha consentito l'apertura locale dell'app in questo ambiente; perciò non dichiariamo una prova end-to-end completa. La prova finale resta da fare sul tablet.
+- I dati restano nel browser del dispositivo; non sono cifrati né protetti da password.
+- Il controllo della frase resta un controllo di base e non sostituisce una revisione grammaticale.
