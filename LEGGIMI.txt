@@ -1,6 +1,6 @@
-SCUOLA MAGICA DI VERDE · SERIE 18.0
+SCUOLA MAGICA DI VERDE · SERIE 19.0
 
-NOVITÀ DELLA VERSIONE 18.0
+NOVITÀ DELLA VERSIONE 19.0
 - Tre nuove avventure narrative in italiano, polacco e inglese.
 - Brevi storie con personaggi, ambienti e piccoli misteri.
 - Comprensione del testo con domande a scelta multipla.
@@ -17,3 +17,14 @@ AGGIORNAMENTO SU GITHUB PAGES
 4. Attendi qualche minuto, poi chiudi e riapri la pagina. La cache della nuova versione è stata aggiornata.
 
 I progressi restano nel localStorage dello stesso browser e dispositivo. Per trasferirli su un altro dispositivo usa Esporta progressi e Importa progressi.
+
+
+NOVITÀ EXTRA 19.0 – IL REGNO DI VERDE
+- Nuova copertina-regalo con messaggio di benvenuto dedicato a Verde.
+- Messaggio introduttivo ascoltabile in italiano tramite la sintesi vocale del dispositivo.
+- Pulsante rapido per raggiungere le Avventure Magiche.
+- Diploma personalizzato “Esploratrice delle Tre Lingue”, pronto per la stampa o il salvataggio in PDF dal menu di stampa Android.
+- Nessun nuovo dato personale viene raccolto e i progressi esistenti non vengono modificati.
+
+AGGIORNAMENTO 19.0
+Sostituisci gli stessi cinque file della versione precedente: index.html, app.js, locale.js, sw.js e manifest.webmanifest. Mantieni icon.png. Prima di aggiornare esporta un backup.

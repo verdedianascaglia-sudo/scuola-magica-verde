@@ -100,3 +100,14 @@ const observer=new MutationObserver(()=>{if(!busy)translate()});
 function init(){current=language();try{localStorage.setItem(STORE_LANG,current)}catch(e){}document.querySelectorAll('.lang').forEach(button=>button.addEventListener('click',()=>{current=button.dataset.lang;try{localStorage.setItem(STORE_LANG,current)}catch(e){}requestAnimationFrame(translate)}));translate();observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label']})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
+
+Object.assign(MAP,{
+'UN REGALO SPECIALE':{pl:'WYJĄTKOWY PREZENT',en:'A SPECIAL GIFT'},
+'Verde, questo mondo magico è tutto tuo!':{pl:'Verde, ten magiczny świat należy do Ciebie!',en:'Verde, this magical world is all yours!'},
+'Qui ogni parola diventa una scoperta, ogni lingua apre una porta e ogni tuo tentativo fa brillare il regno. Sei pronta a partire?':{pl:'Tutaj każde słowo staje się odkryciem, każdy język otwiera drzwi, a każda próba rozświetla królestwo. Gotowa do drogi?',en:'Here every word becomes a discovery, every language opens a door, and every try makes the kingdom shine. Ready to begin?'},
+'🔊 Ascolta il messaggio':{pl:'🔊 Posłuchaj wiadomości',en:'🔊 Listen to your message'},
+'🗺️ La mia avventura':{pl:'🗺️ Moja przygoda',en:'🗺️ My adventure'},
+'🏅 Il mio diploma':{pl:'🏅 Mój dyplom',en:'🏅 My certificate'},
+'SERIE 19.0 · IL REGNO DI VERDE':{pl:'SERIA 19.0 · KRÓLESTWO VERDE',en:'SERIES 19.0 · VERDE’S KINGDOM'},
+'Scuola Magica di Verde · 19.0 · Crescere imparando, una lingua alla volta 💚':{pl:'Scuola Magica di Verde · 19.0 · Uczymy się, krok po kroku 💚',en:'Scuola Magica di Verde · 19.0 · Learning, one language at a time 💚'}
+});
