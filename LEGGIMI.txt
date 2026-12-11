@@ -1,6 +1,8 @@
-SCUOLA MAGICA DI VERDE · SERIE 16.0
+SCUOLA MAGICA DI VERDE · SERIE 17.0
 
 NOVITÀ
+- Nuovo Passaporto Magico con 10 medaglie da conquistare, progressi visibili e traguardi persistenti.
+- Le medaglie si sbloccano con stelle, missioni, uso delle tre lingue, costanza, diario e storie.
 - Settima missione per ogni lingua: preposizioni (italiano, polacco e inglese).
 - Comprensione orale con brevi racconti e tre domande per lingua. La voce usa la sintesi vocale del dispositivo/browser.
 - Ripasso programmato con intervalli progressivi di 1, 3, 7, 14 e 30 giorni.

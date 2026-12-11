@@ -1,4 +1,4 @@
-const CACHE='scuola-magica-di-verde-v16-0';
+const CACHE='scuola-magica-di-verde-v17-0';
 const ASSETS=['./','./index.html','./app.js','./locale.js','./manifest.webmanifest','./icon.png'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);for(const asset of ASSETS){try{await cache.add(asset)}catch(error){if(asset!=='./icon.png')throw error}}await self.skipWaiting()})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(key=>key.startsWith('scuola-magica-')&&key!==CACHE).map(key=>caches.delete(key)));await self.clients.claim()})()));
