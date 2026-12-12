@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Scuola Magica di Verde · Serie 19.0",
+  "name": "Scuola Magica di Verde · Serie 19.1",
   "short_name": "Scuola Magica di Verde",
-  "description": "Tre lingue, missioni, storie interattive e avventure educative in italiano, polacco e inglese. Serie 19.0.",
+  "description": "Avventure educative offline-first in italiano, polacco e inglese. Serie 19.1.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

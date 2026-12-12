@@ -7,7 +7,7 @@
 <meta name="description" content="Scuola Magica di Verde: un’avventura educativa in italiano, polacco e inglese.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.png" type="image/png">
-<title>Scuola Magica di Verde · 19.0</title>
+<title>Scuola Magica di Verde · 19.1</title>
 <style>
 :root{--green:#347b59;--deep:#20583e;--mint:#dff5e7;--lime:#c8ed9c;--gold:#ffdf83;--ink:#24352d;--muted:#68796f;--paper:#fffefa;--lav:#f0edff;--pink:#ffe8ef;--shadow:0 9px 28px #294f3820}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(circle at 5% 5%,#fff4cf 0 8%,transparent 25%),radial-gradient(circle at 95% 22%,#dff6ff 0 8%,transparent 28%),linear-gradient(145deg,#eff9ef,#f7f3ff 55%,#fff4f5);min-height:100vh}
@@ -58,10 +58,28 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}.tiny{fo
 @media(max-width:500px){.gift-card{padding:16px}.gift-actions{display:grid}.gift-actions .btn{width:100%}}
 @media print{@page{size:A4 landscape;margin:10mm}body.print-certificate>header,body.print-certificate>footer{display:none!important}body.print-certificate main.wrap{display:block!important;max-width:none;padding:0;margin:0}body.print-certificate main.wrap>.topline,body.print-certificate main.wrap>nav,body.print-certificate main.wrap>section.card:not(#home){display:none!important}body.print-certificate #home{display:block!important;margin:0;padding:0}body.print-certificate #home>*:not(#certificatePrint){display:none!important}body.print-certificate #certificatePrint{display:block!important;position:static!important;width:100%;height:100%;padding:0;margin:0}.certificate-frame{min-height:180mm;border-width:10px;break-inside:avoid}.certificate-frame h1{font-size:42px}.certificate-name{font-size:50px}}
 
+
+/* Serie 19.1: leggibilità, feedback e micro-animazioni */
+:root{--shadow:0 12px 32px #294f3824}
+.connection-status{display:inline-flex;align-items:center;gap:7px;margin:9px auto 0;padding:6px 12px;border:1px solid #ffffff70;border-radius:999px;background:#ffffff24;color:#fff;font-size:12px;font-weight:850}
+.connection-status:before{content:"";width:8px;height:8px;border-radius:50%;background:#c9f5a2;box-shadow:0 0 0 3px #ffffff28}
+.connection-status.offline:before{background:#ffdf83}
+.combo-meter{display:inline-flex;align-items:center;justify-content:center;min-height:32px;margin:0 auto 8px;padding:5px 13px;border-radius:999px;background:linear-gradient(100deg,#fff3c9,#ffe8f0);color:#70511a;font-size:13px;font-weight:950;letter-spacing:.01em}
+.combo-meter.combo-hot{animation:combo-pop .35s ease-out;box-shadow:0 4px 16px #e8ad4738}
+@keyframes combo-pop{0%{transform:scale(.88)}65%{transform:scale(1.09)}100%{transform:scale(1)}}
+.answer{transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.answer:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 7px 16px #4c43801a}
+.answer.correct{animation:answer-correct .32s ease-out}
+@keyframes answer-correct{0%{transform:scale(.96)}65%{transform:scale(1.035)}100%{transform:scale(1)}}
+.tile,.card,.story,.adventure-stage{box-shadow:var(--shadow)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #b17a16;outline-offset:3px}
+@media(max-width:500px){.question{font-size:19px}.answers{grid-template-columns:1fr}.connection-status{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.combo-meter.combo-hot,.answer.correct{animation:none}}
+
 </style>
 </head>
 <body>
-<header><span class="owl">🦉</span><h1>Scuola Magica di Verde</h1><p id="tagline">Tre lingue, mille avventure · ogni giorno una scoperta</p><span class="version">SERIE 19.0 · IL REGNO DI VERDE</span></header>
+<header><span class="owl">🦉</span><h1>Scuola Magica di Verde</h1><p id="tagline">Tre lingue, mille avventure · ogni giorno una scoperta</p><span class="version">SERIE 19.1 · IL REGNO DI VERDE</span><span class="connection-status" id="connectionStatus" role="status" aria-live="polite">Controllo connessione…</span></header>
 <main class="wrap">
 <div class="topline"><span class="pill" id="starsPill">⭐ 0 stelle</span><span class="pill" id="donePill">📚 0 missioni</span><button class="btn alt hidden" id="installBtn">＋ Installa</button></div>
 <nav class="languages" aria-label="Scegli la lingua"><button class="lang active" data-lang="it" aria-pressed="true">🇮🇹 Italiano</button><button class="lang" data-lang="pl" aria-pressed="false">🇵🇱 Polski</button><button class="lang" data-lang="en" aria-pressed="false">🇬🇧 English</button></nav>
@@ -97,9 +115,14 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}.tiny{fo
 <section class="card"><h2>🏅 Il mio album dei progressi</h2><div class="stats"><div class="stat"><strong id="itScore">0</strong><span>🇮🇹 Italiano</span></div><div class="stat"><strong id="plScore">0</strong><span>🇵🇱 Polski</span></div><div class="stat"><strong id="enScore">0</strong><span>🇬🇧 English</span></div></div><div class="divider"></div><div class="stats"><div class="stat"><strong id="accuracy">—</strong><span>🎯 Precisione</span></div><div class="stat"><strong id="completed">0</strong><span>📚 Missioni</span></div><div class="stat"><strong id="medal">🌱</strong><span>🏆 Medaglia</span></div></div></section>
 <section class="card"><h2>👨‍👩‍👧 Angolo della famiglia</h2><p class="muted">Esporta un backup dei progressi o ripristina una copia precedente.</p><div class="btnrow"><button class="btn alt" id="exportBtn">⬇️ Esporta progressi</button><button class="btn alt" id="importBtn">⬆️ Importa progressi</button><input id="importFile" type="file" accept="application/json" class="hidden"></div><div class="divider"></div><button class="btn blue" id="parentSummary">Mostra riepilogo</button><div id="parentBox" class="muted"></div><p class="tiny">I dati restano nel browser di questo dispositivo. Il riepilogo non è protetto da password.</p></section>
 </section>
-<section class="card activity" id="activity"><button class="btn alt" id="backBtn">← Torna alla mappa</button><span class="tag" id="activityTag">MISSIONE</span><h2 id="activityTitle" style="margin-top:10px">Missione</h2><p class="muted" id="activityHelp">Leggi e scegli la risposta.</p><div class="quiz-progress" id="quizProgress" role="progressbar" aria-label="Progresso delle domande" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="quizProgressFill"></div></div><p class="session-summary" id="sessionSummary" aria-live="polite"></p><div class="question" id="question" aria-live="polite" aria-atomic="true"></div><div class="answers" id="answerGrid"></div><p class="feedback" id="quizFeedback" aria-live="polite"></p><p class="tiny explanation hidden" id="questionExplanation" aria-live="polite"></p><div class="btnrow"><button class="btn blue" id="listenQuestion">🔊 Ascolta</button><button class="btn hidden" id="nextQuestion">Prossima domanda →</button></div></section>
+<section class="card activity" id="activity"><button class="btn alt" id="backBtn">← Torna alla mappa</button><span class="tag" id="activityTag">MISSIONE</span><h2 id="activityTitle" style="margin-top:10px">Missione</h2><p class="muted" id="activityHelp">Leggi e scegli la risposta.</p><div class="quiz-progress" id="quizProgress" role="progressbar" aria-label="Progresso delle domande" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="quizProgressFill"></div></div><p class="session-summary" id="sessionSummary" aria-live="polite"></p><p class="combo-meter" id="comboMeter" aria-live="polite">✨ Serie magica: 0</p><div class="question" id="question" aria-live="polite" aria-atomic="true"></div><div class="answers" id="answerGrid"></div><p class="feedback" id="quizFeedback" aria-live="polite"></p><p class="tiny explanation hidden" id="questionExplanation" aria-live="polite"></p><div class="btnrow"><button class="btn blue" id="listenQuestion">🔊 Ascolta</button><button class="btn hidden" id="nextQuestion">Prossima domanda →</button></div></section>
 </main>
-<footer>Scuola Magica di Verde · 19.0 · Crescere imparando, una lingua alla volta 💚</footer>
+<footer>Scuola Magica di Verde · 19.1 · Crescere imparando, una lingua alla volta 💚</footer>
 <script src="app.js" defer></script>
 <script src="locale.js" defer></script>
+
+<script>
+(()=>{const el=document.getElementById('connectionStatus');if(!el)return;const update=()=>{const offline=!navigator.onLine;el.textContent=offline?'Modalità offline':'Connessione disponibile';el.classList.toggle('offline',offline);el.setAttribute('aria-label',offline?'Dispositivo non connesso a Internet':'Dispositivo connesso a Internet')};window.addEventListener('online',update);window.addEventListener('offline',update);update()})();
+</script>
+
 </body></html>
