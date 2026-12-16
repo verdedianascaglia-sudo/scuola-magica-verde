@@ -1,3 +1,22 @@
-Scuola Magica di Verde
+SCUOLA MAGICA DI VERDE
+SERIE 22.0 – LA CHIAVE DELLE TRE LINGUE
 
-SERIE 21.0: aggiunta la Bussola Offline. Dopo il primo caricamento online, usa il pulsante di controllo e prova poi a riaprire l’app senza connessione.
+NOVITÀ
+- Nuova missione giornaliera trilingue, con ricompensa visiva.
+- La missione cambia lingua insieme alla selezione Italiano / Polski / English.
+- Il completamento giornaliero viene salvato separatamente dai progressi didattici già esistenti.
+- Animazioni leggere e supporto a prefers-reduced-motion.
+- Service worker rafforzato: le risorse essenziali sono obbligatorie nella cache, l'icona resta facoltativa e la pagina principale è disponibile come ripiego offline.
+
+INSTALLAZIONE / AGGIORNAMENTO
+1. Prima di sostituire i file, apri l'app online e scarica/esporta un backup dei progressi, se disponibile.
+2. Estrai questo ZIP.
+3. Carica su GitHub Pages i file contenuti nella cartella interna Scuola_Magica_di_Verde_22_0, sostituendo quelli omonimi.
+4. Mantieni anche l'eventuale icon.png già presente nel repository: in questo pacchetto non viene fornita una nuova icona.
+5. Apri l'app online una volta e attendi il caricamento completo. Poi chiudila e prova a riaprirla senza connessione.
+
+NOTA SULL'OFFLINE
+La modalità offline richiede almeno un primo caricamento online riuscito dopo l'aggiornamento. Il comportamento reale dipende anche dal browser e dalle impostazioni del dispositivo.
+
+STATO DELLA VERIFICA
+Sono stati eseguiti controlli automatici statici su JavaScript, manifest, struttura HTML e archivio ZIP. Non equivale a una certificazione ufficiale, a una revisione professionale madrelingua o a un collaudo fisico sul tablet Samsung. Questi ultimi controlli richiedono persone e dispositivo reali.

@@ -1,0 +1,21 @@
+SCUOLA MAGICA DI VERDE
+RAPPORTO DI COLLAUDO TECNICO – SERIE 22.0
+LA CHIAVE DELLE TRE LINGUE
+
+CONTROLLI AUTOMATICI
+- Archivio sorgente 21.0 estratto e verificato.
+- Sintassi JavaScript app.js, locale.js e sw.js: verificata con Node.js --check.
+- Manifest: JSON valido.
+- ID HTML duplicati: nessuno.
+- Nuova sezione missione: ID richiesti presenti e univoci.
+- Missione giornaliera: testi disponibili in italiano, polacco e inglese.
+- Completamento missione: memorizzato in una chiave localStorage separata, senza modificare lo schema dei progressi precedenti.
+- Service worker: cache aggiornata alla serie 22.0; installazione controlla le risorse essenziali; icona facoltativa; fallback offline per la navigazione.
+- Quiz principale ereditato dalla serie 21.0: 36 domande per lingua (108 in totale); i controlli del rapporto 21.0 non sostituiscono una nuova revisione semantica delle domande.
+- Archivio ZIP finale: integrità verificata.
+
+LIMITI E COLLAUDI ANCORA NECESSARI
+- Non è stata eseguita una revisione professionale madrelingua di ogni contenuto.
+- Non è stata eseguita una valutazione pedagogica indipendente né rilasciata una certificazione ufficiale.
+- Non è stato eseguito un test fisico su tablet Samsung né un test offline reale su dispositivo.
+- La cache offline va verificata dopo il primo caricamento online della versione pubblicata.
